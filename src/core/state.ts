@@ -3,6 +3,7 @@ import { controls } from '../domain/controls'
 import { readState, writeState } from './storage'
 import { evaluate } from '../domain/analysis'
 import { validateFields } from './validation'
+import type { TrialSession } from '../domain/trial'
 import type { Item, Parameters, Role, Snapshot, State } from './types'
 
 export function createWorkspace() {
@@ -65,6 +66,9 @@ export function createWorkspace() {
       if (current.handoffs.some(handoff => handoff.runId === runId)) return '这份记录已签发。'
       const handoffs = [{ runId, at: new Date().toISOString(), note: note.trim() }, ...current.handoffs]
       return commit({ ...current, handoffs })
+    },
+    trialCommit(trial: TrialSession) {
+      return commit({ ...current, trial })
     },
   }
 }

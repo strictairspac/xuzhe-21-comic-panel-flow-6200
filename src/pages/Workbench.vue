@@ -7,6 +7,7 @@ import FieldInput from '../components/FieldInput.vue'
 import ResultPanel from '../components/ResultPanel.vue'
 import ScenarioPicker from '../components/ScenarioPicker.vue'
 import SectionHead from '../components/SectionHead.vue'
+import TrialReader from '../components/TrialReader.vue'
 
 const app = useWorkspace()
 const scenarioIndex = ref(0)
@@ -31,6 +32,7 @@ function submit() {
 <template>
   <main>
     <SectionHead :title="meta.modules[2]" hint="选择方案与输入记录，生成可以复核的结果。" />
+    <TrialReader :items="app.state.items" />
     <div class="work-grid">
       <form class="panel" novalidate @submit.prevent="submit">
         <h2>演算方案</h2><ScenarioPicker :active="scenarioIndex" @choose="choose" />
